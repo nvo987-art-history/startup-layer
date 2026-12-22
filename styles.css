@@ -1,54 +1,61 @@
 
 /* =========================================================
-   NEXARIUM — EDITORIAL DIGITAL ARCHITECTURE
-   Main stylesheet
+   NEXARIUM
+   PREMIUM EDITORIAL DIGITAL ARCHITECTURE
+   FULL RESPONSIVE STYLESHEET
    ========================================================= */
 
-/* 01. DESIGN SYSTEM
+/* 01 — DESIGN SYSTEM
 --------------------------------------------------------- */
 
 :root {
-  --ivory: #f3eee4;
-  --paper: #faf8f2;
-  --paper-deep: #e9e1d4;
+  --ivory: #f3efe6;
+  --paper: #faf8f3;
+  --paper-dark: #e9e3d8;
 
-  --ink: #28241f;
-  --muted: #777064;
-  --line: rgba(40, 36, 31, .19);
+  --ink: #211f1b;
+  --muted: #817a6e;
+  --line: rgba(33,31,27,.19);
 
-  --orange: #e85c27;
-  --orange-light: rgba(232, 92, 39, .09);
+  --orange: #d96535;
+  --orange-soft: rgba(217,101,53,.08);
 
   --serif: "Bodoni 72", Didot, "Times New Roman", serif;
   --sans: Arial, Helvetica, sans-serif;
   --mono: "SFMono-Regular", Consolas, monospace;
 
-  --page-width: 1240px;
-  --page-gutter: 34px;
+  --page-width: 1200px;
+  --gutter: 34px;
 
-  --section-space: 100px;
+  --section-space: 88px;
 }
 
-/* 02. RESET
+/* 02 — RESET
 --------------------------------------------------------- */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
+  width: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 30px;
+  scroll-padding-top: 25px;
 }
 
 body {
+  width: 100%;
+  min-width: 320px;
   margin: 0;
+
   color: var(--ink);
-  background: var(--ivory);
+  background-color: var(--ivory);
 
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
 
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -75,34 +82,42 @@ textarea {
   background: var(--orange);
 }
 
-/* 03. BACKGROUND GRID
+/* 03 — BACKGROUND GRID
 --------------------------------------------------------- */
 
 body {
   background-image:
     linear-gradient(
-      rgba(40, 36, 31, .035) 1px,
+      rgba(33,31,27,.035) 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      rgba(40, 36, 31, .035) 1px,
+      rgba(33,31,27,.035) 1px,
       transparent 1px
     );
 
-  background-size: 44px 44px;
+  background-size: 42px 42px;
 }
 
-/* 04. GLOBAL CONTAINER
+/* 04 — GLOBAL LAYOUT
 --------------------------------------------------------- */
 
 .page {
   width: min(
-    calc(100% - var(--page-gutter) * 2),
+    calc(100% - var(--gutter) * 2),
     var(--page-width)
   );
 
   margin-inline: auto;
+}
+
+header,
+main,
+section,
+footer {
+  width: 100%;
+  min-width: 0;
 }
 
 .mono {
@@ -111,26 +126,37 @@ body {
   letter-spacing: .13em;
 }
 
-/* 05. HEADER
+.content {
+  width: 100%;
+  min-width: 0;
+  max-width: 900px;
+}
+
+/* 05 — HEADER
 --------------------------------------------------------- */
 
 header {
   position: relative;
-  z-index: 20;
+  z-index: 10;
 
-  background: rgba(243, 238, 228, .96);
-
-  border-bottom: 1px solid var(--ink);
+  background: rgba(243,239,230,.97);
+  border-bottom: 1px solid var(--line);
 }
 
 .header-inner {
-  min-height: 90px;
+  width: min(
+    calc(100% - var(--gutter) * 2),
+    var(--page-width)
+  );
+
+  min-height: 82px;
+  margin-inline: auto;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  gap: 35px;
+  gap: 30px;
 }
 
 .brand {
@@ -138,46 +164,40 @@ header {
   align-items: baseline;
   gap: 13px;
 
+  min-width: 0;
   text-decoration: none;
-  white-space: nowrap;
 }
 
 .brand-name {
   font-family: var(--serif);
-  font-size: 35px;
+  font-size: 34px;
   line-height: 1;
-
-  letter-spacing: -.06em;
+  letter-spacing: -.055em;
 }
 
 .brand-sub {
   color: var(--muted);
-
   font-family: var(--mono);
-  font-size: 10px;
-
-  letter-spacing: .13em;
+  font-size: 9px;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
 nav {
   display: flex;
-  align-items: center;
   justify-content: flex-end;
+  align-items: center;
   flex-wrap: wrap;
-
-  gap: 8px 25px;
+  gap: 8px 23px;
 }
 
 nav a {
   position: relative;
-
   padding: 8px 0;
 
   font-family: var(--mono);
   font-size: 10px;
-
-  letter-spacing: .09em;
+  letter-spacing: .07em;
   text-transform: uppercase;
   text-decoration: none;
 
@@ -186,16 +206,16 @@ nav a {
 
 nav a::after {
   content: "";
-
   position: absolute;
+
   left: 0;
-  right: 100%;
   bottom: 2px;
 
+  width: 0;
   height: 1px;
-  background: var(--orange);
 
-  transition: right .25s ease;
+  background: var(--orange);
+  transition: width .25s ease;
 }
 
 nav a:hover {
@@ -203,95 +223,106 @@ nav a:hover {
 }
 
 nav a:hover::after {
-  right: 0;
+  width: 100%;
 }
 
-/* 06. HERO
+/* 06 — HERO
 --------------------------------------------------------- */
 
 .hero {
   position: relative;
-
-  min-height: 540px;
+  width: 100%;
+  min-height: 0;
 
   display: flex;
   align-items: center;
 
   overflow: hidden;
-
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .hero-inner {
-  position: relative;
-  z-index: 2;
+  width: min(
+    calc(100% - var(--gutter) * 2),
+    var(--page-width)
+  );
 
-  width: 100%;
+  margin-inline: auto;
 
-  padding-top: 95px;
-  padding-bottom: 95px;
-
-  display: block;
+  padding-top: clamp(75px, 9vw, 115px);
+  padding-bottom: clamp(75px, 9vw, 115px);
 }
 
 .hero-copy {
-  max-width: 1050px;
+  width: 100%;
+  max-width: 900px;
 }
 
 .hero-kicker {
-  margin-bottom: 35px;
+  margin: 0 0 32px;
 
   color: var(--orange);
 
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .17em;
+  font-size: 11px;
 
+  line-height: 1.8;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
 h1 {
-  max-width: 1000px;
+  width: 100%;
+  max-width: 850px;
 
   margin: 0;
 
   font-family: var(--serif);
-  font-size: clamp(68px, 9.5vw, 132px);
+  font-size: clamp(55px, 7vw, 88px);
 
   font-weight: 400;
-  line-height: .83;
+  line-height: .98;
 
-  letter-spacing: -.075em;
+  letter-spacing: -.065em;
+
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .hero-rule {
-  width: 150px;
+  width: 120px;
   height: 2px;
 
-  margin-top: 45px;
-
+  margin-top: 37px;
   background: var(--orange);
 }
-
-/* Empty geometry container is intentionally removed */
 
 .geometry {
   display: none;
 }
 
-/* 07. SECTIONS
+/* 07 — SECTION STRUCTURE
 --------------------------------------------------------- */
 
 section {
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .section-inner {
+  width: min(
+    calc(100% - var(--gutter) * 2),
+    var(--page-width)
+  );
+
+  margin-inline: auto;
+
   display: grid;
 
-  grid-template-columns: 180px minmax(0, 1fr);
+  grid-template-columns:
+    155px
+    minmax(0, 1fr);
 
-  gap: 55px;
+  gap: 48px;
 
   padding-top: var(--section-space);
   padding-bottom: var(--section-space);
@@ -301,7 +332,7 @@ section {
   color: var(--orange);
 
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
 
   line-height: 1.9;
   letter-spacing: .13em;
@@ -310,40 +341,45 @@ section {
 }
 
 .content {
-  width: 100%;
   min-width: 0;
-  max-width: 900px;
 }
 
-/* 08. HEADINGS
+/* 08 — TYPOGRAPHY
 --------------------------------------------------------- */
 
 h2 {
-  margin: 0 0 42px;
+  max-width: 100%;
+
+  margin: 0 0 35px;
 
   font-family: var(--serif);
-  font-size: clamp(48px, 5.7vw, 76px);
+  font-size: clamp(45px, 5.2vw, 66px);
 
   font-weight: 400;
-  line-height: .94;
+  line-height: 1.03;
 
-  letter-spacing: -.06em;
+  letter-spacing: -.055em;
+
+  overflow-wrap: break-word;
 }
 
 h3 {
+  margin: 0 0 20px;
+
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: 30px;
+
   font-weight: 400;
+  line-height: 1.2;
 }
 
-/* 09. TEXT
---------------------------------------------------------- */
-
 .content p {
-  margin: 0 0 27px;
+  margin: 0 0 25px;
 
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.85;
+
+  overflow-wrap: anywhere;
 }
 
 .content p:last-child {
@@ -351,26 +387,26 @@ h3 {
 }
 
 .content .lead {
-  margin-bottom: 38px;
+  margin-bottom: 35px;
 
   font-family: var(--serif);
-  font-size: clamp(25px, 3vw, 36px);
+  font-size: clamp(25px, 2.8vw, 34px);
 
-  line-height: 1.3;
+  line-height: 1.38;
   letter-spacing: -.025em;
 }
 
 .content ul {
-  margin: 0 0 35px;
-  padding-left: 23px;
+  margin: 0 0 30px;
+  padding-left: 22px;
 
-  font-size: 16px;
-  line-height: 1.85;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
 .content li {
-  padding-left: 8px;
-  margin-bottom: 10px;
+  padding-left: 7px;
+  margin-bottom: 8px;
 }
 
 .content li::marker {
@@ -382,9 +418,10 @@ h3 {
 }
 
 code {
-  padding: 2px 5px;
+  max-width: 100%;
+  padding: 3px 6px;
 
-  background: rgba(40, 36, 31, .055);
+  background: rgba(33,31,27,.06);
 
   font-family: var(--mono);
   font-size: .85em;
@@ -392,18 +429,33 @@ code {
   overflow-wrap: anywhere;
 }
 
-/* 10. IMAGES
+/* 09 — IMAGE SYSTEM
 --------------------------------------------------------- */
 
 .content img {
+  display: block;
+
   width: 100%;
   max-width: 100%;
-
   height: auto;
 
-  margin: 35px 0 38px;
+  margin: 34px 0;
 
   object-fit: contain;
+  object-position: center;
+}
+
+.content figure {
+  width: 100%;
+  margin: 34px 0;
+}
+
+.content figure img {
+  margin: 0;
+}
+
+.content a {
+  max-width: 100%;
 }
 
 .content a img {
@@ -411,27 +463,154 @@ code {
 }
 
 .content a:hover img {
-  opacity: .85;
+  opacity: .88;
 }
 
-/* 11. PROCESS MODEL
+/* 10 — PREMIUM WEBSITE ACCESS
+--------------------------------------------------------- */
+
+/*
+   Minimal editorial interface.
+   No large colored button.
+   No heavy shadows.
+   No rounded modern card.
+*/
+
+.website-access {
+  width: 100%;
+  max-width: 780px;
+
+  margin: 42px 0 55px;
+  padding: 27px 0;
+
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.website-access-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.website-access-title {
+  margin: 0;
+
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.website-access-label {
+  color: var(--orange);
+
+  font-family: var(--mono);
+  font-size: 9px;
+
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.website-access-form {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  border-bottom: 1px solid var(--ink);
+}
+
+.website-access-form input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+
+  height: 58px;
+  padding: 0 12px 0 0;
+
+  color: var(--ink);
+  background: transparent;
+
+  border: 0;
+  outline: none;
+
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.website-access-form input::placeholder {
+  color: #999184;
+}
+
+.website-access-form input:focus {
+  outline: none;
+}
+
+.website-access-form:focus-within {
+  border-bottom: 2px solid var(--orange);
+}
+
+.website-access-form button {
+  flex-shrink: 0;
+
+  padding: 12px 0 12px 18px;
+
+  color: var(--orange);
+  background: transparent;
+
+  border: 0;
+
+  font-family: var(--mono);
+  font-size: 11px;
+
+  letter-spacing: .08em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.website-access-form button:hover {
+  color: var(--ink);
+}
+
+.website-access-caption {
+  margin-top: 13px;
+
+  color: var(--muted);
+
+  font-family: var(--mono);
+  font-size: 9px;
+
+  line-height: 1.8;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* 11 — PROCESS MODEL
 --------------------------------------------------------- */
 
 .model {
-  margin-top: 55px;
-  padding: 27px 0;
+  margin-top: 50px;
+  padding: 28px 0;
 
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
 
 .model-title {
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 
   color: var(--orange);
 
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
 
   letter-spacing: .13em;
   text-transform: uppercase;
@@ -439,8 +618,8 @@ code {
 
 .model-flow {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
 
   gap: 20px;
@@ -448,9 +627,7 @@ code {
 
 .model-flow span {
   font-family: var(--serif);
-  font-size: 22px;
-  line-height: 1.2;
-  text-align: center;
+  font-size: 21px;
 }
 
 .model-flow .arrow {
@@ -458,41 +635,40 @@ code {
   font-family: var(--mono);
 }
 
-/* 12. INFORMATION BOUNDARY
+/* 12 — INFORMATION BOUNDARY
 --------------------------------------------------------- */
 
 .boundary {
-  margin-top: 45px;
-  padding: 25px 28px;
+  margin-top: 40px;
+  padding: 23px 26px;
 
   border-left: 2px solid var(--orange);
-
-  background: var(--orange-light);
+  background: var(--orange-soft);
 }
 
 .boundary p {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
 }
 
-/* 13. IDENTITY
+/* 13 — IDENTITY
 --------------------------------------------------------- */
 
 .identity-box {
-  margin-top: 45px;
-  padding: 28px;
+  margin-top: 40px;
+  padding: 25px;
 
   border: 1px solid var(--line);
-  background: rgba(250, 248, 242, .55);
+  background: rgba(250,248,243,.5);
 }
 
 .identity-label {
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 
   color: var(--orange);
 
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
 
   letter-spacing: .13em;
   text-transform: uppercase;
@@ -500,9 +676,10 @@ code {
 
 .identity-link {
   display: inline-block;
+  max-width: 100%;
 
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: 14px;
 
   overflow-wrap: anywhere;
   text-decoration: none;
@@ -510,47 +687,26 @@ code {
   border-bottom: 1px solid var(--orange);
 }
 
-.identity-link:hover {
-  color: var(--orange);
-}
-
-/* 14. TECHNOLOGY
+/* 14 — TECHNOLOGY
 --------------------------------------------------------- */
 
 .technology {
-  margin: 45px 0;
-  padding: 28px 0;
+  margin: 40px 0;
+  padding: 25px 0;
 
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
+
   line-height: 2.3;
-
   letter-spacing: .045em;
+
+  overflow-wrap: anywhere;
 }
 
-/* 15. VISUALLY HIDDEN
---------------------------------------------------------- */
-
-.visually-hidden {
-  position: absolute;
-
-  width: 1px;
-  height: 1px;
-
-  padding: 0;
-  margin: -1px;
-
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-
-  white-space: nowrap;
-  border: 0;
-}
-
-/* 16. FOOTER
+/* 15 — FOOTER
 --------------------------------------------------------- */
 
 footer {
@@ -559,15 +715,15 @@ footer {
 }
 
 .footer-main {
-  padding: 75px 0 70px;
+  padding: 70px 20px;
   text-align: center;
 }
 
 .footer-brand {
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 
   font-family: var(--serif);
-  font-size: 65px;
+  font-size: 60px;
 
   line-height: 1;
   letter-spacing: -.065em;
@@ -575,7 +731,7 @@ footer {
 
 .footer-author {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 9px;
 
   letter-spacing: .13em;
   text-transform: uppercase;
@@ -584,39 +740,38 @@ footer {
 }
 
 .footer-links {
-  width: min(100% - 68px, 1120px);
+  width: min(calc(100% - 68px), 1120px);
 
   margin-inline: auto;
-  padding-bottom: 50px;
+  padding-bottom: 45px;
 
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
-  border-top: 1px solid rgba(243, 238, 228, .22);
+  border-top: 1px solid rgba(243,239,230,.2);
 }
 
 .footer-link {
-  padding: 25px 15px 0;
+  min-width: 0;
+  padding: 23px 12px 0;
 
   font-family: var(--mono);
   font-size: 10px;
 
   line-height: 1.9;
-  letter-spacing: .06em;
-
   text-align: center;
+
   overflow-wrap: anywhere;
 }
 
 .footer-link + .footer-link {
-  border-left: 1px solid rgba(243, 238, 228, .2);
+  border-left: 1px solid rgba(243,239,230,.2);
 }
 
 .footer-link a {
   text-decoration: none;
   opacity: .75;
-
-  transition: color .25s ease, opacity .25s ease;
+  transition: opacity .25s ease, color .25s ease;
 }
 
 .footer-link a:hover {
@@ -624,75 +779,98 @@ footer {
   opacity: 1;
 }
 
-/* 17. TABLET
+/* 16 — TABLET
 --------------------------------------------------------- */
 
-@media (max-width: 1000px) {
+@media (min-width: 721px) and (max-width: 1024px) {
 
   :root {
-    --section-space: 75px;
+    --gutter: 27px;
+    --section-space: 70px;
   }
 
   .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-
+    flex-wrap: wrap;
+    padding: 18px 0;
     gap: 20px;
-    padding-top: 22px;
-    padding-bottom: 20px;
   }
 
   nav {
     justify-content: flex-start;
-    gap: 8px 20px;
+    gap: 8px 17px;
   }
 
-  .hero {
-    min-height: 460px;
+  .hero-inner {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  h1 {
+    max-width: 760px;
+    font-size: clamp(54px, 7.5vw, 76px);
   }
 
   .section-inner {
-    grid-template-columns: 145px minmax(0, 1fr);
-    gap: 35px;
+    grid-template-columns: 120px minmax(0,1fr);
+    gap: 30px;
   }
 
-  .model-flow {
-    justify-content: flex-start;
+  h2 {
+    font-size: clamp(43px, 5.5vw, 58px);
+  }
+
+  .content img {
+    height: auto;
+  }
+
+  .website-access {
+    max-width: 100%;
   }
 }
 
-/* 18. MOBILE
+/* 17 — MOBILE
 --------------------------------------------------------- */
 
 @media (max-width: 720px) {
 
   :root {
-    --page-gutter: 20px;
-    --section-space: 53px;
+    --gutter: 19px;
+    --section-space: 49px;
   }
 
   body {
-    background-size: 36px 36px;
+    font-size: 15px;
+    background-size: 35px 35px;
   }
 
   .header-inner {
     min-height: auto;
-    gap: 18px;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 17px;
+    padding: 19px 0;
+  }
+
+  .brand {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .brand-name {
-    font-size: 32px;
+    font-size: 30px;
   }
 
   .brand-sub {
-    font-size: 9px;
+    font-size: 8px;
   }
 
   nav {
     width: 100%;
 
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0,1fr));
 
     gap: 0;
 
@@ -701,175 +879,250 @@ footer {
   }
 
   nav a {
-    padding: 12px 9px;
+    padding: 11px 9px;
 
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 
     font-size: 9px;
-    letter-spacing: .055em;
+    line-height: 1.6;
   }
+
+  /* HERO */
 
   .hero {
     min-height: auto;
   }
 
   .hero-inner {
-    padding-top: 65px;
-    padding-bottom: 65px;
+    padding-top: 54px;
+    padding-bottom: 54px;
   }
 
   .hero-kicker {
-    margin-bottom: 27px;
-    font-size: 10px;
+    margin-bottom: 24px;
+    font-size: 9px;
   }
 
   h1 {
-    font-size: clamp(53px, 12.5vw, 88px);
-    line-height: .88;
-    letter-spacing: -.07em;
+    max-width: 100%;
+
+    font-size: clamp(42px, 9.5vw, 64px);
+    line-height: 1.02;
+
+    letter-spacing: -.055em;
   }
 
   .hero-rule {
-    width: 105px;
-    margin-top: 32px;
+    width: 90px;
+    margin-top: 27px;
   }
+
+  /* SECTION */
 
   .section-inner {
     display: block;
+
     padding-top: var(--section-space);
     padding-bottom: var(--section-space);
   }
 
   .section-index {
-    margin-bottom: 22px;
-    font-size: 10px;
-    line-height: 1.7;
+    margin-bottom: 19px;
+    font-size: 9px;
   }
 
   h2 {
-    margin-bottom: 30px;
+    margin-bottom: 26px;
 
-    font-size: clamp(43px, 10.5vw, 65px);
-    line-height: .96;
+    font-size: clamp(38px, 8.5vw, 53px);
+    line-height: 1.06;
+  }
+
+  h3 {
+    font-size: 25px;
   }
 
   .content p {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.8;
   }
 
   .content .lead {
-    margin-bottom: 30px;
-    font-size: 25px;
-    line-height: 1.3;
+    font-size: 23px;
+    line-height: 1.4;
   }
 
   .content ul {
     padding-left: 20px;
-    font-size: 15px;
+    font-size: 14px;
   }
+
+  /* IMAGES */
 
   .content img {
-    margin: 28px 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    margin: 24px 0;
+
+    object-fit: contain;
   }
 
+  .content figure {
+    margin: 24px 0;
+  }
+
+  /* WEBSITE ACCESS */
+
+  .website-access {
+    margin: 32px 0 42px;
+    padding: 22px 0;
+  }
+
+  .website-access-header {
+    display: block;
+    margin-bottom: 13px;
+  }
+
+  .website-access-title {
+    font-size: 24px;
+  }
+
+  .website-access-label {
+    display: block;
+    margin-top: 8px;
+    font-size: 8px;
+  }
+
+  .website-access-form {
+    min-height: 55px;
+  }
+
+  .website-access-form input {
+    height: 53px;
+    font-size: 11px;
+  }
+
+  .website-access-form button {
+    padding-left: 9px;
+    font-size: 9px;
+  }
+
+  .website-access-caption {
+    font-size: 8px;
+  }
+
+  /* MODEL */
+
   .model {
-    margin-top: 38px;
+    margin-top: 35px;
   }
 
   .model-flow {
     flex-direction: column;
-    align-items: center;
-    gap: 12px;
+    gap: 13px;
   }
 
   .model-flow span {
-    font-size: 23px;
+    font-size: 21px;
   }
 
   .model-flow .arrow {
     transform: rotate(90deg);
   }
 
-  .boundary {
-    margin-top: 32px;
-    padding: 20px;
-  }
+  /* OTHER ELEMENTS */
 
+  .boundary,
   .identity-box {
-    margin-top: 32px;
-    padding: 20px;
-  }
-
-  .identity-link {
-    font-size: 12px;
+    margin-top: 30px;
+    padding: 19px;
   }
 
   .technology {
-    margin: 32px 0;
-    font-size: 11px;
+    font-size: 10px;
   }
 
+  /* FOOTER */
+
   .footer-main {
-    padding: 55px 0;
+    padding: 49px 15px;
   }
 
   .footer-brand {
-    font-size: 54px;
+    font-size: 47px;
   }
 
   .footer-author {
-    font-size: 9px;
+    font-size: 8px;
     line-height: 2;
   }
 
   .footer-links {
-    width: calc(100% - 40px);
-
+    width: calc(100% - 38px);
     grid-template-columns: 1fr;
     padding-bottom: 30px;
   }
 
   .footer-link {
-    padding: 17px 10px;
+    padding: 16px 10px;
   }
 
   .footer-link + .footer-link {
     border-left: 0;
-    border-top: 1px solid rgba(243, 238, 228, .2);
+    border-top: 1px solid rgba(243,239,230,.2);
   }
 }
 
-/* 19. SMALL MOBILE
+/* 18 — SMALL MOBILE
 --------------------------------------------------------- */
 
 @media (max-width: 380px) {
 
   :root {
-    --page-gutter: 16px;
+    --gutter: 16px;
+    --section-space: 42px;
   }
 
-  .hero-inner {
-    padding-top: 52px;
-    padding-bottom: 52px;
+  .brand-name {
+    font-size: 28px;
   }
 
   h1 {
-    font-size: 51px;
+    font-size: 41px;
+    line-height: 1.04;
   }
 
   h2 {
-    font-size: 42px;
+    font-size: 37px;
   }
 
   .content .lead {
-    font-size: 23px;
+    font-size: 21px;
+  }
+
+  .website-access-title {
+    font-size: 22px;
+  }
+
+  .website-access-form input {
+    font-size: 10px;
+  }
+
+  .footer-brand {
+    font-size: 43px;
   }
 }
 
-/* 20. ACCESSIBILITY
+/* 19 — ACCESSIBILITY
 --------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -877,8 +1130,7 @@ footer {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
