@@ -57,7 +57,7 @@ body {
   font-size: 16px;
   line-height: 1.7;
 
-  overflow-x: clip;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -179,7 +179,7 @@ header {
 .brand-sub {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -189,18 +189,19 @@ nav {
   justify-content: flex-end;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 10px 22px;
 
   min-width: 0;
 }
 
 nav a {
   position: relative;
-  padding: 8px 0;
+  padding: 10px 0;
 
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: .07em;
+  line-height: 1.7;
   text-transform: uppercase;
   text-decoration: none;
 
@@ -267,7 +268,7 @@ nav a:hover::after {
   color: var(--orange);
 
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
 
   line-height: 1.8;
   letter-spacing: .16em;
@@ -328,7 +329,7 @@ section {
   display: grid;
 
   grid-template-columns:
-    135px
+    155px
     minmax(0, 1fr);
 
   align-items: start;
@@ -342,17 +343,19 @@ section {
   color: var(--orange);
 
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 14px;
 
   line-height: 1.9;
-  letter-spacing: .13em;
+  letter-spacing: .15em;
 
+  font-weight: 500;
   text-transform: uppercase;
 }
 
 .content {
   min-width: 0;
   width: 100%;
+  display: flow-root;
 }
 
 /* 08 — TYPOGRAPHY
@@ -361,10 +364,10 @@ section {
 h2 {
   max-width: 100%;
 
-  margin: 0 0 29px;
+  margin: 0 0 32px;
 
   font-family: var(--serif);
-  font-size: clamp(42px, 4.8vw, 61px);
+  font-size: clamp(46px, 5.2vw, 68px);
 
   font-weight: 400;
   line-height: 1.08;
@@ -378,7 +381,7 @@ h3 {
   margin: 0 0 18px;
 
   font-family: var(--serif);
-  font-size: 29px;
+  font-size: 32px;
 
   font-weight: 400;
   line-height: 1.2;
@@ -445,12 +448,13 @@ code {
 
 .content img {
   display: block;
+  position: relative;
 
   width: 100%;
   max-width: 100%;
   height: auto;
 
-  margin: 25px 0;
+  margin: 32px 0 38px;
 
   object-fit: contain;
   object-position: center;
@@ -458,16 +462,25 @@ code {
 
 .content figure {
   display: block;
+  position: relative;
+  isolation: isolate;
+  clear: both;
 
   width: 100%;
   max-width: 100%;
 
-  margin: 25px 0;
+  margin: 35px 0 42px;
+  padding: 0;
 }
 
 .content figure img {
   width: 100%;
+  height: auto;
   margin: 0;
+}
+
+.content figure + figure {
+  margin-top: 42px;
 }
 
 .content a {
@@ -482,7 +495,82 @@ code {
   opacity: .88;
 }
 
-/* 10 — PREMIUM WEBSITE ACCESS
+/* 10 — PREMIUM PROJECT LINKS
+--------------------------------------------------------- */
+
+.content .project-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: 780px;
+  min-height: 76px;
+
+  margin: -12px 0 48px;
+  padding: 19px 23px;
+
+  color: var(--ink);
+  background: var(--paper);
+
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .09em;
+  line-height: 1.6;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    color .3s ease,
+    transform .3s ease;
+}
+
+.content .project-link::after {
+  content: "↗";
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+  margin-left: 18px;
+
+  color: var(--paper);
+  background: var(--orange);
+
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+
+  transition:
+    background .3s ease,
+    transform .3s ease;
+}
+
+.content .project-link:hover {
+  color: var(--orange);
+  background: var(--paper-dark);
+
+  border-color: var(--orange);
+
+  transform: translateY(-2px);
+}
+
+.content .project-link:hover::after {
+  color: var(--paper);
+  background: var(--ink);
+  transform: translate(2px, -2px);
+}
+
+/* 11 — PREMIUM WEBSITE ACCESS
 --------------------------------------------------------- */
 
 .website-access {
@@ -491,11 +579,13 @@ code {
   width: 100%;
   max-width: 780px;
 
-  margin: 28px 0 35px;
-  padding: 22px 0;
+  margin: 35px 0 45px;
+  padding: 27px 25px;
 
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  background: rgba(250,248,243,.75);
+
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--orange);
 }
 
 .website-access-header {
@@ -512,7 +602,7 @@ code {
   margin: 0;
 
   font-family: var(--serif);
-  font-size: 25px;
+  font-size: 29px;
   font-weight: 400;
 
   line-height: 1.2;
@@ -522,9 +612,9 @@ code {
   color: var(--orange);
 
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
 
-  letter-spacing: .12em;
+  letter-spacing: .15em;
   text-transform: uppercase;
 }
 
@@ -553,7 +643,7 @@ code {
   outline: none;
 
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .website-access-form input::placeholder {
@@ -575,9 +665,9 @@ code {
   border: 0;
 
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
 
-  letter-spacing: .08em;
+  letter-spacing: .1em;
   text-transform: uppercase;
 
   cursor: pointer;
@@ -594,14 +684,14 @@ code {
   color: var(--muted);
 
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
 
   line-height: 1.8;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 
-/* 11 — PROCESS MODEL
+/* 12 — PROCESS MODEL
 --------------------------------------------------------- */
 
 .model {
@@ -643,7 +733,7 @@ code {
   font-family: var(--mono);
 }
 
-/* 12 — INFORMATION BOUNDARY
+/* 13 — INFORMATION BOUNDARY
 --------------------------------------------------------- */
 
 .boundary {
@@ -659,7 +749,7 @@ code {
   font-size: 14px;
 }
 
-/* 13 — IDENTITY
+/* 14 — IDENTITY
 --------------------------------------------------------- */
 
 .identity-box {
@@ -695,7 +785,7 @@ code {
   border-bottom: 1px solid var(--orange);
 }
 
-/* 14 — TECHNOLOGY
+/* 15 — TECHNOLOGY
 --------------------------------------------------------- */
 
 .technology {
@@ -714,7 +804,7 @@ code {
   overflow-wrap: anywhere;
 }
 
-/* 15 — FOOTER
+/* 16 — FOOTER
 --------------------------------------------------------- */
 
 footer {
@@ -787,7 +877,7 @@ footer {
   opacity: 1;
 }
 
-/* 16 — TABLET
+/* 17 — TABLET
 --------------------------------------------------------- */
 
 @media (min-width: 721px) and (max-width: 1024px) {
@@ -805,7 +895,11 @@ footer {
 
   nav {
     justify-content: flex-start;
-    gap: 7px 15px;
+    gap: 7px 17px;
+  }
+
+  nav a {
+    font-size: 12px;
   }
 
   .hero-inner {
@@ -819,12 +913,16 @@ footer {
   }
 
   .section-inner {
-    grid-template-columns: 110px minmax(0,1fr);
+    grid-template-columns: 125px minmax(0,1fr);
     gap: 27px;
   }
 
+  .section-index {
+    font-size: 12px;
+  }
+
   h2 {
-    font-size: clamp(40px, 5vw, 55px);
+    font-size: clamp(43px, 5.4vw, 58px);
   }
 
   .content img {
@@ -836,7 +934,7 @@ footer {
   }
 }
 
-/* 17 — MOBILE
+/* 18 — MOBILE
 --------------------------------------------------------- */
 
 @media (max-width: 720px) {
@@ -871,7 +969,7 @@ footer {
   }
 
   .brand-sub {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   nav {
@@ -888,13 +986,14 @@ footer {
 
   nav a {
     min-width: 0;
-    padding: 10px 8px;
+    padding: 13px 10px;
 
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
 
-    font-size: 9px;
-    line-height: 1.6;
+    font-size: 12px;
+    line-height: 1.65;
+    letter-spacing: .055em;
 
     overflow-wrap: anywhere;
   }
@@ -912,7 +1011,7 @@ footer {
 
   .hero-kicker {
     margin-bottom: 21px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   h1 {
@@ -940,20 +1039,24 @@ footer {
   }
 
   .section-index {
-    margin-bottom: 15px;
-    font-size: 9px;
+    display: block;
+    margin-bottom: 18px;
+
+    font-size: 11px;
+    line-height: 1.9;
+    letter-spacing: .14em;
   }
 
   h2 {
-    margin-bottom: 23px;
+    margin-bottom: 27px;
 
-    font-size: clamp(36px, 8vw, 49px);
-    line-height: 1.09;
+    font-size: clamp(40px, 9vw, 54px);
+    line-height: 1.1;
     letter-spacing: -.045em;
   }
 
   h3 {
-    font-size: 24px;
+    font-size: 27px;
   }
 
   .content p {
@@ -981,15 +1084,53 @@ footer {
     max-width: 100%;
     height: auto;
 
-    margin: 19px 0;
+    margin: 27px 0 35px;
 
     object-fit: contain;
   }
 
   .content figure {
+    display: block;
+    position: relative;
+    clear: both;
+
     width: 100%;
     max-width: 100%;
-    margin: 19px 0;
+
+    margin: 27px 0 35px;
+    padding: 0;
+  }
+
+  .content figure img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .content figure + figure {
+    margin-top: 38px;
+  }
+
+  /* PREMIUM PROJECT LINK */
+
+  .content .project-link {
+    width: 100%;
+    max-width: 100%;
+    min-height: 68px;
+
+    margin: -10px 0 38px;
+    padding: 15px 13px;
+
+    font-size: 10px;
+    letter-spacing: .065em;
+  }
+
+  .content .project-link::after {
+    width: 31px;
+    height: 31px;
+
+    margin-left: 10px;
+    font-size: 18px;
   }
 
   /* WEBSITE ACCESS */
@@ -998,8 +1139,8 @@ footer {
     width: 100%;
     max-width: 100%;
 
-    margin: 20px 0 29px;
-    padding: 17px 0;
+    margin: 25px 0 35px;
+    padding: 20px 15px;
   }
 
   .website-access-header {
@@ -1008,13 +1149,13 @@ footer {
   }
 
   .website-access-title {
-    font-size: 23px;
+    font-size: 25px;
   }
 
   .website-access-label {
     display: block;
     margin-top: 6px;
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .website-access-form {
@@ -1028,11 +1169,11 @@ footer {
 
   .website-access-form button {
     padding-left: 8px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .website-access-caption {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   /* MODEL */
@@ -1098,7 +1239,7 @@ footer {
   }
 }
 
-/* 18 — SMALL MOBILE
+/* 19 — SMALL MOBILE
 --------------------------------------------------------- */
 
 @media (max-width: 380px) {
@@ -1112,17 +1253,31 @@ footer {
     font-size: 27px;
   }
 
+  nav a {
+    font-size: 11px;
+    padding: 12px 7px;
+  }
+
   h1 {
     font-size: 38px;
     line-height: 1.07;
   }
 
   h2 {
-    font-size: 35px;
+    font-size: 39px;
+  }
+
+  .section-index {
+    font-size: 10px;
   }
 
   .content .lead {
     font-size: 20px;
+  }
+
+  .content .project-link {
+    font-size: 9px;
+    padding: 13px 10px;
   }
 
   .website-access-title {
@@ -1138,8 +1293,30 @@ footer {
   }
 }
 
-/* 19 — ACCESSIBILITY
+/* 20 — ACCESSIBILITY AND FINAL PROTECTION
 --------------------------------------------------------- */
+
+.content,
+.content figure,
+.content img,
+.content a {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.content figure img {
+  vertical-align: middle;
+}
+
+.content figure,
+.content .project-link {
+  box-sizing: border-box;
+}
+
+section {
+  height: auto;
+  overflow: visible;
+}
 
 :focus-visible {
   outline: 2px solid var(--orange);
